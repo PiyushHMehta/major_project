@@ -1,0 +1,90 @@
+<svg viewBox="0 0 1150 320" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .input-box { fill: #e8f5e9; stroke: #388e3c; stroke-width: 2.5; }
+      .extractor-box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2.5; }
+      .feature-box { fill: #f3e5f5; stroke: #7b1fa2; stroke-width: 2.5; }
+      .classifier-box { fill: #fff3e0; stroke: #f57c00; stroke-width: 2.5; }
+      .output-box { fill: #fce4ec; stroke: #c2185b; stroke-width: 2.5; }
+      .title-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #222; }
+      .subtitle-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #444; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #666; }
+      .layer-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #333; }
+      .arrow { fill: none; stroke: #333; stroke-width: 2.5; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- Input Image Block -->
+  <g id="input">
+    <rect class="input-box" x="30" y="110" width="140" height="100" rx="5"/>
+    <text class="title-text" x="100" y="145" text-anchor="middle">Input</text>
+    <text class="title-text" x="100" y="165" text-anchor="middle">MRI Image</text>
+    <text class="subtitle-text" x="100" y="190" text-anchor="middle">128 × 128 × 3</text>
+  </g>
+
+  <!-- Arrow to Feature Extractor -->
+  <path class="arrow" d="M 170 160 L 215 160"/>
+
+  <!-- Deep Feature Extractor Block -->
+  <g id="feature-extractor">
+    <rect class="extractor-box" x="215" y="50" width="270" height="220" rx="5"/>
+    
+    <!-- Lock icon -->
+    <g transform="translate(460, 60)">
+      <rect x="0" y="8" width="18" height="14" rx="2" fill="none" stroke="#1976d2" stroke-width="2"/>
+      <path d="M 3 8 L 3 5 C 3 2 5 0 9 0 C 13 0 15 2 15 5 L 15 8" fill="none" stroke="#1976d2" stroke-width="2"/>
+    </g>
+    
+    <text class="title-text" x="350" y="85" text-anchor="middle">Deep Feature</text>
+    <text class="title-text" x="350" y="105" text-anchor="middle">Extractor</text>
+    <text class="note-text" x="350" y="125" text-anchor="middle">🔒 Fixed/Frozen Weights</text>
+    
+    <!-- Model options box -->
+    <rect x="235" y="145" width="230" height="110" rx="3" fill="white" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text class="subtitle-text" x="350" y="168" text-anchor="middle" font-weight="bold">Architecture:</text>
+    <text class="layer-text" x="350" y="192" text-anchor="middle">• Custom CNN</text>
+    <text class="layer-text" x="350" y="212" text-anchor="middle">• VGG16</text>
+    <text class="note-text" x="350" y="238" text-anchor="middle">(Convolutional Base Only,</text>
+    <text class="note-text" x="350" y="253" text-anchor="middle">Classification Head Removed)</text>
+  </g>
+
+  <!-- Arrow to Feature Vector -->
+  <path class="arrow" d="M 485 160 L 530 160"/>
+
+  <!-- High-Level Feature Vector -->
+  <g id="feature-vector">
+    <rect class="feature-box" x="530" y="125" width="140" height="70" rx="5"/>
+    <text class="title-text" x="600" y="152" text-anchor="middle">High-Level</text>
+    <text class="title-text" x="600" y="172" text-anchor="middle">Feature Vector</text>
+  </g>
+
+  <!-- Arrow to Classifier -->
+  <path class="arrow" d="M 670 160 L 715 160"/>
+
+  <!-- ML Classifier Block -->
+  <g id="classifier">
+    <rect class="classifier-box" x="715" y="70" width="180" height="180" rx="5"/>
+    <text class="title-text" x="805" y="105" text-anchor="middle">ML Classifier</text>
+    
+    <!-- Classifier options -->
+    <rect x="735" y="125" width="140" height="110" rx="3" fill="white" stroke="#f57c00" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text class="layer-text" x="805" y="155" text-anchor="middle">• XGBoost</text>
+    <text class="layer-text" x="805" y="180" text-anchor="middle">• SVM</text>
+    <text class="layer-text" x="805" y="205" text-anchor="middle">• Gaussian Naive Bayes</text>
+  </g>
+
+  <!-- Arrow to Output -->
+  <path class="arrow" d="M 895 160 L 940 160"/>
+
+  <!-- Output Block -->
+  <g id="output">
+    <rect class="output-box" x="940" y="95" width="200" height="130" rx="5"/>
+    <text class="title-text" x="1040" y="130" text-anchor="middle">Final 4-Class</text>
+    <text class="title-text" x="1040" y="150" text-anchor="middle">Prediction</text>
+    <text class="note-text" x="1040" y="180" text-anchor="middle">ND, VMD, MD, MOD</text>
+  </g>
+</svg>

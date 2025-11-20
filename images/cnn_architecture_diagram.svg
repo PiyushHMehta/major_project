@@ -1,0 +1,143 @@
+<svg viewBox="0 0 1600 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .box { fill: white; stroke: #000000; stroke-width: 2.5; }
+      .conv-box { fill: #e3f2fd; stroke: #000000; stroke-width: 2.5; }
+      .dense-box { fill: #c8e6c9; stroke: #000000; stroke-width: 2.5; }
+      .output-box { fill: #ffccbc; stroke: #000000; stroke-width: 2.5; }
+      .label-text { fill: #000000; font-family: 'Times New Roman', Times, serif; font-size: 16px; text-anchor: middle; font-weight: bold; }
+      .detail-text { fill: #000000; font-family: 'Times New Roman', Times, serif; font-size: 14px; text-anchor: middle; }
+      .shape-text { fill: #c62828; font-family: 'Times New Roman', Times, serif; font-size: 13px; text-anchor: middle; font-weight: bold; }
+      .arrow { fill: none; stroke: #000000; stroke-width: 3; marker-end: url(#arrowhead); }
+      .title-text { fill: #000000; font-family: 'Times New Roman', Times, serif; font-size: 20px; font-weight: bold; text-anchor: middle; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="3" orient="auto">
+      <polygon points="0 0, 12 3, 0 6" fill="#000000" />
+    </marker>
+  </defs>
+
+
+
+  <!-- Input Image -->
+  <g>
+    <rect x="50" y="100" width="150" height="200" class="box" rx="5"/>
+    
+    <!-- Visual representation of MRI -->
+    <rect x="70" y="120" width="110" height="110" fill="#90caf9" stroke="#000" stroke-width="2"/>
+    <text x="125" y="150" class="detail-text">MRI Scan</text>
+    <line x1="80" y1="170" x2="160" y2="170" stroke="#1565c0" stroke-width="8" opacity="0.7"/>
+    <line x1="85" y1="185" x2="155" y2="185" stroke="#1565c0" stroke-width="10" opacity="0.7"/>
+    <line x1="80" y1="200" x2="160" y2="200" stroke="#1565c0" stroke-width="7" opacity="0.7"/>
+    <line x1="90" y1="215" x2="150" y2="215" stroke="#1565c0" stroke-width="9" opacity="0.7"/>
+    
+    <text x="125" y="255" class="label-text">Input</text>
+    <text x="125" y="275" class="shape-text">128 × 128 × 3</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 200 200 L 260 200" class="arrow"/>
+
+  <!-- Conv Block 1 -->
+  <g>
+    <rect x="260" y="100" width="180" height="200" class="conv-box" rx="5"/>
+    <text x="350" y="130" class="label-text">Conv Block 1</text>
+    <line x1="280" y1="140" x2="420" y2="140" stroke="#000" stroke-width="1.5"/>
+    
+    <text x="350" y="165" class="detail-text">Conv2D:</text>
+    <text x="350" y="185" class="detail-text">16 filters, 3×3, ReLU</text>
+    <text x="350" y="210" class="detail-text">MaxPooling2D:</text>
+    <text x="350" y="230" class="detail-text">2×2, stride=2</text>
+    
+    <text x="350" y="265" class="label-text">Output:</text>
+    <text x="350" y="285" class="shape-text">63 × 63 × 16</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 440 200 L 500 200" class="arrow"/>
+
+  <!-- Conv Block 2 -->
+  <g>
+    <rect x="500" y="100" width="180" height="200" class="conv-box" rx="5"/>
+    <text x="590" y="130" class="label-text">Conv Block 2</text>
+    <line x1="520" y1="140" x2="660" y2="140" stroke="#000" stroke-width="1.5"/>
+    
+    <text x="590" y="165" class="detail-text">Conv2D:</text>
+    <text x="590" y="185" class="detail-text">32 filters, 3×3, ReLU</text>
+    <text x="590" y="210" class="detail-text">MaxPooling2D:</text>
+    <text x="590" y="230" class="detail-text">2×2, stride=2</text>
+    
+    <text x="590" y="265" class="label-text">Output:</text>
+    <text x="590" y="285" class="shape-text">30 × 30 × 32</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 680 200 L 740 200" class="arrow"/>
+
+  <!-- Conv Block 3 -->
+  <g>
+    <rect x="740" y="100" width="180" height="200" class="conv-box" rx="5"/>
+    <text x="830" y="130" class="label-text">Conv Block 3</text>
+    <line x1="760" y1="140" x2="900" y2="140" stroke="#000" stroke-width="1.5"/>
+    
+    <text x="830" y="165" class="detail-text">Conv2D:</text>
+    <text x="830" y="185" class="detail-text">64 filters, 3×3, ReLU</text>
+    <text x="830" y="210" class="detail-text">MaxPooling2D:</text>
+    <text x="830" y="230" class="detail-text">2×2, stride=2</text>
+    
+    <text x="830" y="265" class="label-text">Output:</text>
+    <text x="830" y="285" class="shape-text">14 × 14 × 64</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 920 200 L 980 200" class="arrow"/>
+
+  <!-- Flatten -->
+  <g>
+    <rect x="980" y="120" width="140" height="160" class="box" rx="5"/>
+    <text x="1050" y="155" class="label-text">Flatten</text>
+    <line x1="1000" y1="165" x2="1100" y2="165" stroke="#000" stroke-width="1.5"/>
+    
+    <text x="1050" y="195" class="detail-text">Convert</text>
+    <text x="1050" y="215" class="detail-text">3D → 1D</text>
+    
+    <text x="1050" y="250" class="label-text">Output:</text>
+    <text x="1050" y="270" class="shape-text">(12544)</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 1120 200 L 1180 200" class="arrow"/>
+
+  <!-- Dense + Dropout -->
+  <g>
+    <rect x="1180" y="100" width="160" height="200" class="dense-box" rx="5"/>
+    <text x="1260" y="130" class="label-text">Dense Layer</text>
+    <line x1="1200" y1="140" x2="1320" y2="140" stroke="#000" stroke-width="1.5"/>
+    
+    <text x="1260" y="165" class="detail-text">128 units</text>
+    <text x="1260" y="185" class="detail-text">ReLU activation</text>
+    <text x="1260" y="210" class="detail-text">+ Dropout (0.5)</text>
+    
+    <text x="1260" y="245" class="label-text">Output:</text>
+    <text x="1260" y="265" class="shape-text">(128)</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 1340 200 L 1400 200" class="arrow"/>
+
+  <!-- Output Layer -->
+  <g>
+    <rect x="1400" y="100" width="150" height="200" class="output-box" rx="5"/>
+    <text x="1475" y="130" class="label-text">Output</text>
+    <line x1="1420" y1="140" x2="1530" y2="140" stroke="#000" stroke-width="1.5"/>
+    
+    <text x="1475" y="165" class="detail-text">4 units</text>
+    <text x="1475" y="185" class="detail-text">Softmax</text>
+    
+    <text x="1475" y="220" class="detail-text" font-size="13">Classes:</text>
+    <text x="1475" y="240" class="detail-text" font-size="12">ND</text>
+    <text x="1475" y="255" class="detail-text" font-size="12">VMD</text>
+    <text x="1475" y="270" class="detail-text" font-size="12">MD</text>
+    <text x="1475" y="285" class="detail-text" font-size="12">MOD</text>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+<svg viewBox="0 0 1000 350" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .frozen-box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2.5; }
+      .trainable-box { fill: #fff3e0; stroke: #f57c00; stroke-width: 2.5; }
+      .input-box { fill: #e8f5e9; stroke: #388e3c; stroke-width: 2.5; }
+      .output-box { fill: #fce4ec; stroke: #c2185b; stroke-width: 2.5; }
+      .title-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #222; }
+      .subtitle-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #444; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #666; font-style: italic; }
+      .layer-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #333; }
+      .arrow { fill: none; stroke: #333; stroke-width: 2.5; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- Input Image Block -->
+  <g id="input">
+    <rect class="input-box" x="20" y="125" width="130" height="100" rx="5"/>
+    <text class="title-text" x="85" y="160" text-anchor="middle">Input</text>
+    <text class="title-text" x="85" y="180" text-anchor="middle">MRI Image</text>
+    <text class="subtitle-text" x="85" y="205" text-anchor="middle">128 × 128 × 3</text>
+  </g>
+
+  <!-- Arrow from Input to Base -->
+  <path class="arrow" d="M 150 175 L 185 175"/>
+
+  <!-- Pre-trained Convolutional Base Block -->
+  <g id="pretrained-base">
+    <rect class="frozen-box" x="185" y="50" width="270" height="250" rx="5"/>
+    
+    <!-- Lock icon -->
+    <g transform="translate(430, 60)">
+      <rect x="0" y="8" width="18" height="14" rx="2" fill="none" stroke="#1976d2" stroke-width="2"/>
+      <path d="M 3 8 L 3 5 C 3 2 5 0 9 0 C 13 0 15 2 15 5 L 15 8" fill="none" stroke="#1976d2" stroke-width="2"/>
+    </g>
+    
+    <text class="title-text" x="320" y="85" text-anchor="middle">Pre-trained Convolutional Base</text>
+    <text class="note-text" x="320" y="105" text-anchor="middle">🔒 Frozen Layers (Weights Not Updated)</text>
+    <text class="note-text" x="320" y="125" text-anchor="middle">Pre-trained on ImageNet</text>
+    
+    <!-- Model names box -->
+    <rect x="205" y="145" width="230" height="140" rx="3" fill="white" stroke="#1976d2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text class="subtitle-text" x="320" y="168" text-anchor="middle" font-weight="bold">Architecture Options:</text>
+    <text class="layer-text" x="320" y="192" text-anchor="middle">• VGG16</text>
+    <text class="layer-text" x="320" y="212" text-anchor="middle">• ResNet50</text>
+    <text class="layer-text" x="320" y="232" text-anchor="middle">• EfficientNetB0</text>
+    <text class="layer-text" x="320" y="252" text-anchor="middle">• InceptionV3</text>
+    <text class="layer-text" x="320" y="272" text-anchor="middle">• MobileNetV2</text>
+  </g>
+
+  <!-- Arrow and Feature Maps label -->
+  <path class="arrow" d="M 455 175 L 500 175"/>
+  <text class="note-text" x="477" y="160" text-anchor="middle">Feature Maps</text>
+  <text class="note-text" x="477" y="175" text-anchor="middle">(Bottleneck</text>
+  <text class="note-text" x="477" y="190" text-anchor="middle">Features)</text>
+
+  <!-- New Classification Head Block -->
+  <g id="classification-head">
+    <rect class="trainable-box" x="500" y="50" width="230" height="250" rx="5"/>
+    <text class="title-text" x="615" y="80" text-anchor="middle">New Trainable</text>
+    <text class="title-text" x="615" y="100" text-anchor="middle">Classification Head</text>
+    <text class="note-text" x="615" y="120" text-anchor="middle">Trained on Alzheimer's Dataset</text>
+    
+    <!-- Layer boxes -->
+    <g id="layers">
+      <!-- Flatten -->
+      <rect x="520" y="145" width="190" height="32" rx="4" fill="white" stroke="#f57c00" stroke-width="2"/>
+      <text class="layer-text" x="615" y="166" text-anchor="middle" font-weight="bold">Flatten</text>
+      
+      <!-- Dense + ReLU -->
+      <rect x="520" y="187" width="190" height="32" rx="4" fill="white" stroke="#f57c00" stroke-width="2"/>
+      <text class="layer-text" x="615" y="208" text-anchor="middle" font-weight="bold">Dense (ReLU)</text>
+      
+      <!-- Dropout -->
+      <rect x="520" y="229" width="190" height="32" rx="4" fill="white" stroke="#f57c00" stroke-width="2"/>
+      <text class="layer-text" x="615" y="250" text-anchor="middle" font-weight="bold">Dropout</text>
+      
+      <!-- Dense + Softmax -->
+      <rect x="520" y="271" width="190" height="32" rx="4" fill="white" stroke="#f57c00" stroke-width="2"/>
+      <text class="layer-text" x="615" y="292" text-anchor="middle" font-weight="bold">Dense (Softmax, 4 units)</text>
+    </g>
+  </g>
+
+  <!-- Arrow to Output -->
+  <path class="arrow" d="M 730 175 L 775 175"/>
+
+  <!-- Output Block -->
+  <g id="output">
+    <rect class="output-box" x="775" y="80" width="200" height="190" rx="5"/>
+    <text class="title-text" x="875" y="115" text-anchor="middle">Predicted</text>
+    <text class="title-text" x="875" y="135" text-anchor="middle">Probabilities</text>
+    
+    <text class="subtitle-text" x="875" y="165" text-anchor="middle" font-weight="bold">4 Classes:</text>
+    <text class="layer-text" x="875" y="192" text-anchor="middle">Non-Demented (ND)</text>
+    <text class="layer-text" x="875" y="216" text-anchor="middle">Very Mild (VMD)</text>
+    <text class="layer-text" x="875" y="240" text-anchor="middle">Mild (MD)</text>
+    <text class="layer-text" x="875" y="264" text-anchor="middle">Moderate (MOD)</text>
+  </g>
+</svg>

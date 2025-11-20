@@ -1,0 +1,77 @@
+<svg viewBox="0 0 1100 320" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles -->
+  <defs>
+    <style>
+      .input-box { fill: #e8f5e9; stroke: #388e3c; stroke-width: 2.5; }
+      .process-box { fill: #e3f2fd; stroke: #1976d2; stroke-width: 2.5; }
+      .classifier-box { fill: #fff3e0; stroke: #f57c00; stroke-width: 2.5; }
+      .output-box { fill: #fce4ec; stroke: #c2185b; stroke-width: 2.5; }
+      .title-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #222; }
+      .subtitle-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; fill: #444; }
+      .note-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #666; }
+      .layer-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #333; }
+      .arrow { fill: none; stroke: #333; stroke-width: 2.5; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- Input Image Block -->
+  <g id="input">
+    <rect class="input-box" x="30" y="110" width="140" height="100" rx="5"/>
+    <text class="title-text" x="100" y="145" text-anchor="middle">Input</text>
+    <text class="title-text" x="100" y="165" text-anchor="middle">MRI Image</text>
+    <text class="subtitle-text" x="100" y="190" text-anchor="middle">128 × 128 × 3</text>
+  </g>
+
+  <!-- Arrow to Flattening -->
+  <path class="arrow" d="M 170 160 L 215 160"/>
+
+  <!-- Flattening Step -->
+  <g id="flattening">
+    <rect class="process-box" x="215" y="110" width="160" height="100" rx="5"/>
+    <text class="title-text" x="295" y="145" text-anchor="middle">Image</text>
+    <text class="title-text" x="295" y="165" text-anchor="middle">Flattening</text>
+    <text class="note-text" x="295" y="190" text-anchor="middle">Vector of size</text>
+    <text class="note-text" x="295" y="205" text-anchor="middle">49,152</text>
+  </g>
+
+  <!-- Arrow to PCA -->
+  <path class="arrow" d="M 375 160 L 420 160"/>
+
+  <!-- PCA Step -->
+  <g id="pca">
+    <rect class="process-box" x="420" y="110" width="180" height="100" rx="5"/>
+    <text class="title-text" x="510" y="145" text-anchor="middle">PCA Feature</text>
+    <text class="title-text" x="510" y="165" text-anchor="middle">Extraction</text>
+    <text class="note-text" x="510" y="190" text-anchor="middle">Reduces to k</text>
+    <text class="note-text" x="510" y="205" text-anchor="middle">Principal Components</text>
+  </g>
+
+  <!-- Arrow to Classifier -->
+  <path class="arrow" d="M 600 160 L 645 160"/>
+
+  <!-- ML Classifier Block -->
+  <g id="classifier">
+    <rect class="classifier-box" x="645" y="70" width="180" height="180" rx="5"/>
+    <text class="title-text" x="735" y="105" text-anchor="middle">ML Classifier</text>
+    
+    <!-- Classifier options -->
+    <rect x="665" y="125" width="140" height="110" rx="3" fill="white" stroke="#f57c00" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text class="layer-text" x="735" y="155" text-anchor="middle">• SVM</text>
+    <text class="layer-text" x="735" y="180" text-anchor="middle">• Logistic Regression</text>
+    <text class="layer-text" x="735" y="205" text-anchor="middle">• Random Forest</text>
+  </g>
+
+  <!-- Arrow to Output -->
+  <path class="arrow" d="M 825 160 L 870 160"/>
+
+  <!-- Output Block -->
+  <g id="output">
+    <rect class="output-box" x="870" y="95" width="200" height="130" rx="5"/>
+    <text class="title-text" x="970" y="130" text-anchor="middle">Final 4-Class</text>
+    <text class="title-text" x="970" y="150" text-anchor="middle">Prediction</text>
+    <text class="note-text" x="970" y="180" text-anchor="middle">ND, VMD, MD, MOD</text>
+  </g>
+</svg>
